@@ -1,0 +1,25 @@
+{
+  "name": "restyoureyes",
+  "productName": "Rest Your Eyes",
+  "version": "1.0.0",
+  "description": "A tiny tray app for the 20-20-20 rule: every 20 minutes, look 20 feet away for 20 seconds.",
+  "main": "src/main.js",
+  "author": "MalekD5",
+  "homepage": "https://github.com/MalekD5/restyoureyes",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "smoke": "node test/smoke.js",
+    "icons": "node scripts/make-icons.js",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1"
+  },
+  "desktopName": "restyoureyes.desktop"
+}

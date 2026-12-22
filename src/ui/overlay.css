@@ -1,0 +1,47 @@
+/* One unit scales with the monitor, so the box fills the same share of any screen. */
+:root { --u: min(1vw, 1.7vh); }
+
+body {
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: rgb(3 20 18 / 72%);
+  animation: appear 0.25s ease-out;
+}
+
+main {
+  width: calc(88 * var(--u));
+  padding: calc(5 * var(--u));
+  display: grid;
+  grid-template-columns: calc(27 * var(--u)) 1fr;
+  gap: calc(5 * var(--u));
+  align-items: center;
+  background: var(--green);
+  border: calc(0.7 * var(--u)) solid var(--yellow);
+  border-radius: calc(4 * var(--u));
+}
+
+.dial { width: calc(27 * var(--u)); height: calc(27 * var(--u)); }
+.number { font-size: calc(14 * var(--u)); color: var(--yellow); }
+
+h1 { font-size: calc(6.6 * var(--u)); font-weight: 800; line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
+p { margin-top: calc(1.8 * var(--u)); font-size: calc(2.3 * var(--u)); line-height: 1.35; color: var(--soft); text-wrap: balance; }
+
+button {
+  margin-top: calc(2.8 * var(--u));
+  padding: calc(1.1 * var(--u)) calc(2.4 * var(--u));
+  font-size: calc(2 * var(--u));
+  font-weight: 700;
+  background: transparent;
+  border: calc(0.2 * var(--u)) solid var(--soft);
+  border-radius: calc(1.4 * var(--u));
+}
+button:hover { background: var(--white); border-color: var(--white); color: var(--green-deep); }
+
+/* Monitors turned on their side get the dial above the words. */
+@media (max-aspect-ratio: 1/1) {
+  :root { --u: min(1.5vw, 1vh); }
+  main { width: calc(58 * var(--u)); grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
+
+@keyframes appear { from { opacity: 0; } }

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Rest Your Eyes</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <main>
+    <div class="dial" role="timer">
+      <div class="reading">
+        <span id="label">Next break in</span>
+        <span class="number" id="time">20:00</span>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="toggle" class="primary">Pause</button>
+      <button id="break">Take a break now</button>
+    </div>
+
+    <section>
+      <div class="row">
+        <label for="minutes">Minutes between breaks</label>
+        <div class="stepper">
+          <button id="less" aria-label="5 minutes less">−</button>
+          <input id="minutes" type="number" inputmode="numeric" step="1">
+          <button id="more" aria-label="5 minutes more">+</button>
+        </div>
+      </div>
+      <div class="row">
+        <label for="autostart">Start when I log in</label>
+        <input id="autostart" type="checkbox" role="switch">
+      </div>
+    </section>
+
+    <footer>
+      <span>Closing this window keeps the timer running.</span>
+      <button id="quit">Quit</button>
+    </footer>
+  </main>
+  <script src="dial.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

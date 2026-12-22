@@ -1,0 +1,36 @@
+body { background: var(--green); font-size: 17px; }
+
+main { height: 100vh; padding: 32px 28px 20px; display: flex; flex-direction: column; }
+
+.dial { width: 240px; height: 240px; margin: 0 auto; }
+.reading { position: relative; display: grid; justify-items: center; gap: 6px; }
+#label { font-size: 16px; color: var(--soft); }
+.number { font-size: 56px; }
+.paused .dial .left { stroke: var(--soft); }
+
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+.buttons button { padding: 13px 8px; font-weight: 700; border-radius: 12px; background: var(--green-line); }
+.buttons button:hover { background: #3b8378; }
+.buttons .primary { background: var(--yellow); color: var(--green-deep); }
+.buttons .primary:hover { background: #ffd35f; }
+.buttons button:disabled { opacity: 0.5; cursor: default; }
+
+section { margin-top: 26px; border-top: 1px solid var(--green-line); }
+.row { min-height: 62px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--green-line); }
+
+.stepper { display: flex; gap: 6px; }
+.stepper button, #minutes { height: 38px; border-radius: 10px; background: var(--green-deep); }
+.stepper button { width: 38px; font-size: 22px; line-height: 1; }
+.stepper button:hover { background: var(--green-line); }
+#minutes { width: 62px; border: 0; color: inherit; font: inherit; font-weight: 700; text-align: center; appearance: textfield; user-select: text; }
+#minutes::-webkit-inner-spin-button { display: none; }
+
+#autostart { appearance: none; position: relative; width: 54px; height: 30px; border-radius: 15px; background: var(--green-deep); cursor: pointer; transition: background 0.15s; }
+#autostart::after { content: ''; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); transition: transform 0.15s; }
+#autostart:checked { background: var(--yellow); }
+#autostart:checked::after { transform: translateX(24px); background: var(--green-deep); }
+#autostart:disabled { opacity: 0.5; cursor: default; }
+
+footer { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--soft); }
+footer button { padding: 6px 10px; background: none; border-radius: 8px; color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+footer button:hover { background: var(--green-line); }

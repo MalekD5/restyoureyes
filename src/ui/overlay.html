@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Rest Your Eyes</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <main role="alertdialog" aria-labelledby="title" aria-describedby="detail">
+    <div class="dial" role="timer"><span class="number" id="seconds">20</span></div>
+    <div class="words">
+      <h1 id="title">Look around<br> for something<br> 20 feet away</h1>
+      <p id="detail">That’s about 6 metres. Keep looking until the timer ends.</p>
+      <button id="skip" disabled>Skip this break</button>
+    </div>
+  </main>
+  <script src="dial.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+@font-face { font-family: 'Atkinson'; font-weight: 400; src: url('../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2'); }
+@font-face { font-family: 'Atkinson'; font-weight: 700; src: url('../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2'); }
+@font-face { font-family: 'Atkinson'; font-weight: 800; src: url('../assets/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2'); }
+
+:root {
+  --green: #0b4a43;
+  --green-deep: #07342f;
+  --green-line: #2f7269;
+  --yellow: #ffc52e;
+  --white: #f6fbf4;
+  --soft: #bcd8cf;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: 'Atkinson', system-ui, sans-serif;
+  color: var(--white);
+  user-select: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+/* The dial is the iris from the logo: one ring in three equal arcs. */
+.dial { position: relative; display: grid; place-items: center; }
+.dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dial circle { fill: none; stroke-width: 9; }
+.dial .track { stroke: var(--green-line); }
+.dial .left { stroke: var(--yellow); stroke-dasharray: 100; transition: stroke-dashoffset 1s linear; }
+.dial .number { position: relative; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

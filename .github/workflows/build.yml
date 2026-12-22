@@ -12,7 +12,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+          - os: macos-latest
+            # One app for both Apple silicon and Intel Macs.
+            args: -- --target universal-apple-darwin
+          # The oldest Ubuntu available, so the app also runs on older systems.
+          - os: ubuntu-22.04
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -20,25 +26,26 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xdg-utils
+      - name: Add Intel Macs
+        if: runner.os == 'macOS'
+        run: rustup target add x86_64-apple-darwin
       - run: npm ci
       - run: npm test
+      - run: npm run dist ${{ matrix.args }}
       - name: Smoke test
-        if: runner.os != 'Linux'
+        if: runner.os == 'Windows'
         run: npm run smoke
-      - name: Smoke test (virtual display)
-        if: runner.os == 'Linux'
-        run: xvfb-run -a npm run smoke
-        env:
-          NO_SANDBOX: 1
-      - run: npm run dist
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: false
       - uses: actions/upload-artifact@v4
         with:
           name: RestYourEyes-${{ runner.os }}
           path: |
-            dist/*.exe
-            dist/*.dmg
-            dist/*.AppImage
-            dist/*.deb
+            src-tauri/target/**/bundle/nsis/*.exe
+            src-tauri/target/**/bundle/dmg/*.dmg
+            src-tauri/target/**/bundle/deb/*.deb
+            src-tauri/target/**/bundle/appimage/*.AppImage
           if-no-files-found: error

@@ -27,7 +27,8 @@ async function run() {
     .every((side) => Math.abs(box[side] - display[side]) <= 1);
 
   const main = await app.firstWindow();
-  await main.waitForFunction(() => document.getElementById('time').textContent === '19:59');
+  // The timer starts before the window opens, so a slow computer can miss 19:59.
+  await main.waitForFunction(() => /^19:/.test(document.getElementById('time').textContent));
 
   await main.click('#more');
   await main.waitForFunction(() => /^2[45]:/.test(document.getElementById('time').textContent));

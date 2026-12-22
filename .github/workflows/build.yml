@@ -41,6 +41,14 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run dist ${{ matrix.args }}
+      # The runner is an administrator, and WebView2 then ignores the environment
+      # variable that test/smoke.js uses. It still accepts a machine-wide policy.
+      - name: Let the smoke test connect
+        if: runner.os == 'Windows'
+        run: |
+          $key = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item $key -Force | Out-Null
+          Set-ItemProperty $key restyoureyes.exe '--remote-debugging-port=9333'
       - name: Smoke test
         if: runner.os == 'Windows'
         run: npm run smoke

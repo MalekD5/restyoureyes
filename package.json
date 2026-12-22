@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "description": "A tiny tray app for the 20-20-20 rule: every 20 minutes, look 20 feet away for 20 seconds.",
   "author": "MalekD5",
+  "license": "GPL-3.0-only",
   "homepage": "https://github.com/MalekD5/restyoureyes",
   "private": true,
   "scripts": {

@@ -18,6 +18,23 @@ If the computer sleeps or is locked for 20 seconds or more, that counts as rest,
 
 ## Installing
 
+On Windows, with [Scoop](https://scoop.sh):
+
+```
+scoop bucket add restyoureyes https://github.com/MalekD5/restyoureyes
+scoop install restyoureyes/restyoureyes
+```
+
+Or with winget, once Microsoft has accepted the first version there:
+
+```
+winget install MalekD5.RestYourEyes
+```
+
+Quit the app before you update it with Scoop. winget closes it by itself, so open it again afterwards.
+
+For other systems, download an installer from the [releases page](https://github.com/MalekD5/restyoureyes/releases).
+
 `npm run dist` creates installers in `src-tauri/target/release/bundle/`. Each system builds its own, and the GitHub workflow in `.github/workflows/build.yml` builds all three.
 
 The app uses the web view that comes with the system, which keeps it small. On Windows 10 and 11 that is WebView2; the installer downloads it if it is missing. On Linux the `.deb` installs what it needs. The AppImage carries its own copy, so it is much larger.
@@ -53,4 +70,24 @@ npm run icons      # redraw every icon from scripts/make-icons.js
 | `src-tauri/src/platform.rs` | What differs per system: clock, screen lock, staying on top |
 | `ui/` | The window and the break box |
 
+### Releasing
+
+```
+npm version minor                 # or patch: sets the version, commits and tags it
+git push --follow-tags
+```
+
+The tag makes `.github/workflows/build.yml` build every installer, publish them as a GitHub release, and update the Scoop and winget files. Run `git pull` afterwards to get those.
+
+Scoop users get the new version from this repository straight away. For winget, send the files to Microsoft, who check every version. This opens a pull request from your GitHub account:
+
+```
+winget install Microsoft.WingetCreate   # only once
+wingetcreate submit winget
+```
+
 The typeface is Atkinson Hyperlegible Next, by the Braille Institute, under the SIL Open Font License.
+
+## Licence
+
+[GPL-3.0-only](LICENSE)

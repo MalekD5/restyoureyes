@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Rest Your Eyes",
-  "version": "1.1.0",
+  "version": "../package.json",
   "identifier": "com.malekd5.restyoureyes",
   "build": { "frontendDist": "../ui" },
   "app": {

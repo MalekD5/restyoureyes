@@ -26,6 +26,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: A release tag must match package.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
       - name: Linux libraries
         if: runner.os == 'Linux'
         run: |
@@ -40,6 +44,18 @@ jobs:
       - name: Smoke test
         if: runner.os == 'Windows'
         run: npm run smoke
+      # winget installs and removes the app without showing the installer.
+      - name: Silent install
+        if: runner.os == 'Windows'
+        run: |
+          $setup = Get-Item src-tauri/target/release/bundle/nsis/*.exe
+          $folder = "$env:LOCALAPPDATA\Rest Your Eyes"
+          Start-Process $setup /S -Wait
+          npm run smoke -- "$folder\restyoureyes.exe"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          # The uninstaller carries on from a copy of itself, unless told where it is.
+          Start-Process "$folder\uninstall.exe" "/S _?=$folder" -Wait
+          if (Test-Path "$folder\restyoureyes.exe") { throw 'The app is still there' }
       - uses: actions/upload-artifact@v4
         with:
           name: RestYourEyes-${{ runner.os }}
@@ -49,3 +65,36 @@ jobs:
             src-tauri/target/**/bundle/deb/*.deb
             src-tauri/target/**/bundle/appimage/*.AppImage
           if-no-files-found: error
+
+  # Pushing a tag such as v1.2.3 publishes that version.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # The manifests are committed there.
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish the installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir release
+          # GitHub changes spaces in file names, so take them out first.
+          find artifacts -type f | while read -r file; do
+            mv "$file" "release/$(basename "$file" | tr -d ' ')"
+          done
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --generate-notes
+      - name: Update the Scoop and winget manifests
+        run: |
+          node scripts/packages.js release/*_x64-setup.exe
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add bucket winget
+          git commit -m "Scoop and winget manifests for $GITHUB_REF_NAME"
+          git push

@@ -10,7 +10,6 @@ const GREEN = '#0b4a43';
 const YELLOW = '#ffc52e';
 const WHITE = '#f6fbf4';
 
-const root = path.join(__dirname, '..');
 const LID = 'M96 512 Q512 -10 928 512 Q512 1034 96 512 Z';
 
 function arc(r, fromDeg, toDeg) {
@@ -85,33 +84,38 @@ function ico(images) {
   return Buffer.concat([head, ...images.map((image) => image.data)]);
 }
 
-const icoFrom = (pick, sizes) => ico(sizes.map((size) => ({ size, data: png(pick(size), size) })));
+// An .icns file is a header followed by PNG images, each under a four-letter
+// code for its size.
+function icns(images) {
+  const chunk = (code, data) => {
+    const head = Buffer.alloc(8);
+    head.write(code, 0, 'ascii');
+    head.writeUInt32BE(data.length + 8, 4);
+    return Buffer.concat([head, data]);
+  };
+  return chunk('icns', Buffer.concat(images.map(([code, data]) => chunk(code, data))));
+}
 
 function write(file, data) {
-  const target = path.join(root, file);
+  const target = path.join(__dirname, '..', file);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, data);
   console.log(file);
 }
 
 const bySize = (size) => (size < 40 ? small : logo);
-write('src/assets/logo.svg', logo);
-write('src/assets/logo.png', png(logo, 256));
-write('build/icon.ico', icoFrom(bySize, [16, 20, 24, 32, 40, 48, 64, 128, 256]));
-write('build/icon-mac.png', png(mac, 1024));
-for (const size of [16, 32, 48, 64, 128, 256, 512]) {
-  write(`build/icons/${size}x${size}.png`, png(bySize(size), size));
-}
+const icons = 'src-tauri/icons';
 
-const traySizes = [16, 20, 24, 32, 40, 48];
-write('src/assets/tray.ico', icoFrom(() => small, traySizes));
-write('src/assets/tray-paused.ico', icoFrom(() => smallPaused, traySizes));
-for (const [name, source] of [['tray', small], ['tray-paused', smallPaused]]) {
-  write(`src/assets/${name}.png`, png(source, 32));
-}
-for (const [name, source] of [['trayTemplate', template], ['trayPausedTemplate', templatePaused]]) {
-  write(`src/assets/${name}.png`, png(source, 18));
-  write(`src/assets/${name}@2x.png`, png(source, 36));
-}
-
-module.exports = { logo, small, smallPaused, mac, template };
+write('ui/assets/logo.svg', logo);
+write(`${icons}/icon.ico`, ico([16, 20, 24, 32, 40, 48, 64, 128, 256]
+  .map((size) => ({ size, data: png(bySize(size), size) }))));
+write(`${icons}/icon.icns`, icns([
+  ['ic11', 32], ['ic12', 64], ['ic07', 128], ['ic13', 256], ['ic08', 256], ['ic14', 512], ['ic09', 512], ['ic10', 1024],
+].map(([code, size]) => [code, png(mac, size)])));
+write(`${icons}/32x32.png`, png(small, 32));
+write(`${icons}/128x128.png`, png(logo, 128));
+write(`${icons}/128x128@2x.png`, png(logo, 256));
+write(`${icons}/tray.png`, png(small, 32));
+write(`${icons}/tray-paused.png`, png(smallPaused, 32));
+write(`${icons}/tray-mac.png`, png(template, 36));
+write(`${icons}/tray-mac-paused.png`, png(templatePaused, 36));

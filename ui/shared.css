@@ -1,6 +1,6 @@
-@font-face { font-family: 'Atkinson'; font-weight: 400; src: url('../assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2'); }
-@font-face { font-family: 'Atkinson'; font-weight: 700; src: url('../assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2'); }
-@font-face { font-family: 'Atkinson'; font-weight: 800; src: url('../assets/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2'); }
+@font-face { font-family: 'Atkinson'; font-weight: 400; src: url('assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2'); }
+@font-face { font-family: 'Atkinson'; font-weight: 700; src: url('assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2'); }
+@font-face { font-family: 'Atkinson'; font-weight: 800; src: url('assets/fonts/atkinson-hyperlegible-next-latin-800-normal.woff2'); }
 
 :root {
   --green: #0b4a43;

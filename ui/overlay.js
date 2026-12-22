@@ -5,6 +5,7 @@ const setDial = createDial(document.querySelector('.dial'));
 let shown = false;
 
 restYourEyes.onState(({ state, remainingMs, breakMs }) => {
+  restYourEyes.alive();
   if (state !== 'break') return setDial(1);
   const left = Math.ceil(remainingMs / 1000);
   seconds.textContent = left;

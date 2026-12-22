@@ -33,7 +33,7 @@ $('break').addEventListener('click', () => send(current.state === 'break' ? 'ski
 $('less').addEventListener('click', () => send('setInterval', current.intervalMinutes - 5));
 $('more').addEventListener('click', () => send('setInterval', current.intervalMinutes + 5));
 $('minutes').addEventListener('change', (event) => {
-  send('setInterval', event.target.value);
+  send('setInterval', event.target.valueAsNumber); // Not a number if left empty.
   event.target.blur();
 });
 $('minutes').addEventListener('blur', () => { $('minutes').value = current.intervalMinutes; });
